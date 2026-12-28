@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -140 280 280" fill="none">
+  <g stroke="#628ff6" stroke-width=".85">
+    <circle r="115" stroke-opacity=".42" stroke-dasharray="1.5 5" />
+    <path d="M-129 0a129 129 0 0 1 129-129M129 0A129 129 0 0 1 0 129" stroke-opacity=".32" transform="rotate(22)" />
+  </g>
+  <g fill="#80a9ff" stroke="#487cff" stroke-opacity=".16" stroke-width="6" paint-order="stroke">
+    <circle cx="-92" cy="-69" r="2.6"/>
+    <circle cx="69" cy="-92" r="2"/>
+    <circle cx="92" cy="69" r="2.5"/>
+    <circle cx="-51" cy="103" r="1.8"/>
+  </g>
+</svg>
