@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Y11HDNJTQ"></script>
@@ -18,914 +18,346 @@
     <link rel="shortcut icon" href="./images/favicon_pku/favicon.ico" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&text=%E7%8E%8B%E5%BF%97%E8%B1%AA&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/stylesheet.css" />
     <script src="assets/utils.js" defer></script>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://zh1hao.wang/" /> <meta property="og:title" content="Zhihao Wang (王志豪) - Embodied AI Researcher" />
-    <meta property="og:description" content="Master's student at PKU, Intern at AIR Tsinghua. Focusing on Embodied Intelligence, RL, and VLA." />
+    <meta property="og:description" content="Final-year master's student at Peking University and co-founder and partner at Basal Intelligence. Researching reliable and scalable robot learning." />
     <meta property="og:image" content="https://zh1hao.wang/images/me_v6.jpg" /> <meta property="twitter:card" content="summary" />
     <meta property="twitter:url" content="https://zh1hao.wang/" />
     <meta property="twitter:title" content="Zhihao Wang (王志豪)" />
     <meta property="twitter:description" content="Research in Embodied AI, RL, and VLA." />
     <meta property="twitter:image" content="https://zh1hao.wang/images/me_v6.jpg" />
-    <style>
-      /* ========= THEME TOKENS ========= */
-      :root {
-        --bg: #ffffff;
-        --text: #0f172a;      /* slate-900 */
-        --muted: #64748b;     /* slate-500 */
-        --link: #2563eb;      /* blue-600 */
-        --link-hover: #1d4ed8;/* blue-700 */
-        --card: #f8fafc;      /* slate-50 */
-        --border: #e2e8f0;    /* slate-200 */
-        --chip-bg: #eef2ff;   /* indigo-50 */
-        --chip-text: #3730a3; /* indigo-800 */
-        --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0b0f19;
-          --text: #e5e7eb;
-          --muted: #94a3b8;
-          --link: #60a5fa;
-          --link-hover: #93c5fd;
-          --card: #0f172a;
-          --border: #1f2937;
-          --chip-bg: #1f2937;
-          --chip-text: #c7d2fe;
-          --shadow: 0 8px 28px rgba(0,0,0,0.45);
-        }
-      }
-      [data-theme="light"] {
-        --bg: #ffffff; --text:#0f172a; --muted:#64748b; --link:#2563eb; --link-hover:#1d4ed8;
-        --card:#f8fafc; --border:#e2e8f0; --chip-bg:#eef2ff; --chip-text:#3730a3; --shadow:0 8px 24px rgba(15,23,42,.08);
-      }
-      [data-theme="dark"] {
-        --bg:#060912; --text:#e8f0ff; --muted:#8da0c4; --link:#38e1ff; --link-hover:#7df0ff;
-        --card:#0c1426; --border:#1c2c4a; --chip-bg:#10203c; --chip-text:#8fe6ff; --shadow:0 8px 30px rgba(0,0,0,.55);
-        --glow:#1bd3ff; --glow-2:#7c5cff;
-      }
-
-      /* ========= GLOBAL ========= */
-      html, body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-        font-size: 16px;
-        line-height: 1.6;
-        letter-spacing: 0.1px;
-      }
-      /* 科幻深空背景：底色 + 顶部淡渐变（辉光交给动态星云层 .wvm-bg） */
-      [data-theme="dark"] body {
-        background:
-          linear-gradient(to bottom, color-mix(in oklab, var(--glow) 4%, transparent), transparent 40%),
-          var(--bg);
-        background-attachment: fixed;
-      }
-      [data-theme="dark"] body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        background-image:
-          linear-gradient(color-mix(in oklab, var(--glow) 6%, transparent) 1px, transparent 1px),
-          linear-gradient(90deg, color-mix(in oklab, var(--glow) 6%, transparent) 1px, transparent 1px);
-        background-size: 44px 44px;
-        -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 70%);
-        mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 70%);
-        opacity: .4;
-      }
-
-      /* ========= 深空科幻背景：星云辉光 + 星点 + 神经星座网络 ========= */
-      .wvm-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-      [data-theme="light"] .wvm-bg { display: none; }
-      .wvm-bg .neb { position: absolute; inset: -25%; filter: blur(70px) saturate(1.15); }
-      .wvm-bg .neb i { position: absolute; border-radius: 50%; mix-blend-mode: screen; opacity: .45; }
-      .wvm-bg .neb .n1 {
-        width: 58vw; height: 58vw; left: -6%; top: -14%;
-        background: radial-gradient(circle, color-mix(in oklab, var(--glow) 72%, transparent), transparent 65%);
-        animation: neb-drift-1 30s ease-in-out infinite alternate;
-      }
-      .wvm-bg .neb .n2 {
-        width: 52vw; height: 52vw; right: -10%; top: -8%;
-        background: radial-gradient(circle, color-mix(in oklab, var(--glow-2) 72%, transparent), transparent 65%);
-        animation: neb-drift-2 38s ease-in-out infinite alternate;
-      }
-      .wvm-bg .neb .n3 {
-        width: 48vw; height: 48vw; left: 32%; top: 8%;
-        background: radial-gradient(circle, color-mix(in oklab, #27e0c4 55%, transparent), transparent 65%);
-        opacity: .32;
-        animation: neb-drift-3 46s ease-in-out infinite alternate;
-      }
-      @keyframes neb-drift-1 { from { transform: translate3d(-4%, -2%, 0) scale(1);    } to { transform: translate3d(6%, 5%, 0) scale(1.15);  } }
-      @keyframes neb-drift-2 { from { transform: translate3d(3%, -3%, 0) scale(1.1);   } to { transform: translate3d(-5%, 6%, 0) scale(.95);  } }
-      @keyframes neb-drift-3 { from { transform: translate3d(-3%, 3%, 0) scale(1);     } to { transform: translate3d(4%, -5%, 0) scale(1.2);  } }
-      .wvm-bg .wvm-stars i {
-        position: absolute; border-radius: 50%;
-        background: #cfe8ff; box-shadow: 0 0 6px #7df0ff;
-        animation: wvm-twinkle var(--tw, 4s) ease-in-out var(--td, 0s) infinite;
-      }
-      @keyframes wvm-twinkle { 0%,100% { opacity: .15; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.3); } }
-      .wvm-bg #wvm-bg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-      @media (prefers-reduced-motion: reduce) {
-        .wvm-bg .neb i, .wvm-bg .wvm-stars i { animation: none; }
-      }
-
-      [data-theme="dark"] .container { position: relative; z-index: 1; }
-      a { color: var(--link); text-decoration: none; }
-      a:hover { color: var(--link-hover); text-decoration: underline; }
-      img, video { display: block; max-width: 100%; height: auto; border-radius: 12px; }
-      .container {
-        max-width: 980px;
-        padding: 4px 20px 80px;
-        margin: 0 auto;
-      }
-
-      /* ========= HEADER ========= */
-      .topbar {
-        position: sticky; top: 0; z-index: 1000;
-        background: transparent;
-        border-bottom: none;
-      }
-      /* 背景 + 模糊放在伪元素上，并向下渐隐，避免导航栏形成突兀的硬边矩形。
-         伪元素向下延伸一段并用遮罩淡出，正文文字不受影响。 */
-      .topbar::before {
-        content: "";
-        position: absolute;
-        inset: 0 0 -22px 0;
-        z-index: -1;
-        pointer-events: none;
-        backdrop-filter: saturate(1.2) blur(8px);
-        -webkit-backdrop-filter: saturate(1.2) blur(8px);
-        background: linear-gradient(to bottom,
-          color-mix(in oklab, var(--bg) 88%, transparent),
-          color-mix(in oklab, var(--bg) 72%, transparent) calc(100% - 22px),
-          transparent);
-        -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
-        mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
-      }
-      .topbar-inner {
-        max-width: 980px; margin: 0 auto; padding: 10px 20px;
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 12px;
-      }
-      .brand { font-weight: 700; letter-spacing: .2px; }
-      .brand-cn {
-        font-family: 'Zhi Mang Xing', cursive;
-        font-weight: 400;
-        font-size: 1.25em;
-        margin-left: 4px;
-        vertical-align: -0.05em;
-        display: inline-block;
-        animation: brand-cn-write 5s ease-in-out infinite;
-      }
-      @keyframes brand-cn-write {
-        0%   { clip-path: inset(0 100% 0 0); }   /* 隐藏 */
-        35%  { clip-path: inset(0 0 0 0); }       /* 从左到右写完 */
-        70%  { clip-path: inset(0 0 0 0); }       /* 停留 */
-        100% { clip-path: inset(0 0 0 100%); }    /* 从左到右擦除消失 */
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .brand-cn { animation: none; }
-      }
-      .theme-toggle {
-        display: inline-flex; align-items: center; gap: 8px;
-        padding: 6px 10px; border-radius: 999px;
-        border: 1px solid var(--border); background: var(--card);
-        box-shadow: var(--shadow); cursor: pointer; user-select: none;
-      }
-      .theme-toggle .dot {
-        width: 18px; height: 18px; border-radius: 50%;
-        background: radial-gradient(circle at 60% 40%, #ffdf6d 0 30%, #f59e0b 40% 60%, transparent 61%),
-                    conic-gradient(from 0deg, #f59e0b, #fde68a, #f59e0b);
-        transition: transform .35s ease, background .25s ease;
-      }
-      .theme-toggle #theme-label {
-        transition: transform .35s ease;
-      }
-      [data-theme="dark"] .theme-toggle .dot {
-        background: radial-gradient(circle at 60% 40%, #cbd5e1 0 30%, #64748b 40% 60%, transparent 61%),
-                    conic-gradient(from 0deg, #94a3b8, #cbd5e1, #94a3b8);
-      }
-      /* 让 Theme 按钮的文字颜色跟随主题变量 */
-      .theme-toggle {
-        color: var(--text) !important;
-        transition: color .2s ease, background-color .2s ease, border-color .2s ease;
-      }
-      /* 确保内部文字继承颜色（有些浏览器对 button 文本不继承）*/
-      .theme-toggle * {
-        color: inherit !important;
-      }
-
-      /* ========= HERO ========= */
-      .portrait img { width: 100%; height: auto; }
-
-      .hero {
-        display: grid;
-        grid-template-columns: 1fr min(24vw, 180px); /* 可把 220px 改成你想要的上限 */
-        gap: 28px; align-items: center;
-        padding-top: 0;
-      }
-      .name { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; line-height: 1.15; margin: 0 0 6px; text-align: left; }
-      .roles { color: var(--muted); margin: 0 0 18px; }
-      .aff p { margin: 6px 0; }
-      .links {
-        display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;
-      }
-      .chip {
-        display: inline-flex; align-items: center; gap: 8px;
-        padding: 6px 10px; border-radius: 999px;
-        background: var(--chip-bg); color: var(--chip-text); border: 1px solid var(--border);
-        font-weight: 600;
-      }
-      .misc-list {
-        list-style: disc inside;
-        padding-left: 0;
-        margin: 0;
-      }
-      .flush-list {
-        list-style: disc inside;
-        padding-left: 0;
-        margin: 0;
-      }
-      .flush-list li { margin: 6px 0; }
-      .misc-list li {
-        margin: 6px 0;
-      }
-      .portrait { aspect-ratio: 1 / 1; overflow: hidden; border-radius: 16px; box-shadow: var(--shadow); 
-                    /* 1. 设置相对定位，以便内部的绝对定位图片能以此为基准 */
-                  position: relative;
-                  /* 2. 确保容器能够捕获到鼠标事件 */
-                  cursor: pointer;}
-
-      /* 透明抠图肖像：浅色模式保留卡片底色与边框；深色模式去框/去阴影，主体直接融入深色背景 */
-      [data-theme="light"] .portrait {
-        background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
-      }
-      [data-theme="dark"] .portrait {
-        background: transparent;
-        box-shadow: none;
-        border-radius: 0;
-      }
-
-      /* --- 图片切换样式 --- */
-      .portrait img {
-          /* 3. 绝对定位使两张图重叠在一起 */
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          object-fit: cover; /* 确保图片覆盖整个容器 */
-          
-          /* 4. 添加过渡效果，让切换更平滑 */
-          transition: opacity 0.4s ease-in-out; 
-      }
-
-      /* 5. 默认设置：默认图显示，悬停图隐藏 */
-      .default-image {
-          opacity: 1;
-      }
-
-      .hover-image {
-          opacity: 0;
-      }
-
-      /* 6. 鼠标悬停在 .portrait 容器上时： */
-      .portrait:hover .default-image {
-          /* 隐藏默认图 */
-          opacity: 0;
-      }
-
-      .portrait:hover .hover-image {
-          /* 显示悬停图 */
-          opacity: 1;
-      }
-
-      /* --- 悬停时显示的图片说明文字 --- */
-      .portrait-caption {
-          margin: 8px 0 0;
-          text-align: center;
-          font-size: 12px;
-          color: var(--muted);
-          letter-spacing: 0.3px;
-          opacity: 0;
-          transition: opacity 0.4s ease-in-out;
-          pointer-events: none;
-      }
-
-      .portrait:hover + .portrait-caption {
-          opacity: 1;
-      }
-
-      .portrait-subcaption {
-          margin: 8px 0 0;
-          text-align: center;
-          font-size: 12px;
-          color: var(--muted);
-          letter-spacing: 0.3px;
-      }
-      .portrait-subcaption a {
-          color: inherit;
-          text-decoration: none;
-          border-bottom: 1px dashed currentColor;
-      }
-      .portrait-subcaption a:hover {
-          color: var(--text);
-          border-bottom-color: var(--text);
-      }
-
-      /* ========= SECTIONS ========= */
-      section { margin-top: 40px; }
-      section *:last-child { margin-bottom: 0; }
-      h2 {
-        margin: 0 0 14px; font-size: 22px; letter-spacing: .2px;
-        border-bottom: 1px solid var(--border); padding-bottom: 8px;
-      }
-      .news { list-style: none; padding-left: 0; margin: 0; }
-      .news li {
-        padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px;
-        background: var(--card); margin-bottom: 10px;
-      }
-
-      /* ========= PROJECT LIST ========= */
-      .projects { display: flex; flex-direction: column; gap: 18px; }
-      .project {
-        display: grid; gap: 16px; align-items: start;
-        grid-template-columns: 180px 1fr;
-        padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card);
-        transition: transform .12s ease, box-shadow .12s ease;
-      }
-      .project:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-      .thumb { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; }
-      .thumb img { width: 100%; height: 100%; object-fit: cover; }
-      .thumb .overlay {
-        position: absolute; inset: 0; opacity: 0; transition: opacity .2s ease;
-      }
-      .project:hover .thumb .overlay { opacity: 1; }
-      .thumb video { width: 100%; height: 100%; object-fit: cover; }
-
-      .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; }
-      .tag { font: 600 12px/1.5 JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace; padding: 4px 8px; border-radius: 8px; background: var(--chip-bg); color: var(--chip-text); border: 1px dashed var(--border); }
-      .papertitle { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
-      .authors { margin: 0 0 6px; line-height: 1.4; }
-      .links-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 2px; }
-      .links-row a { text-decoration: underline; text-underline-offset: 3px; }
-      .desc { margin: 6px 0 0; }
-
-      /* ========= TWO-COLS LISTS ========= */
-      .grid-2 {
-        display: grid; gap: 14px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .grid-2 ul { margin: 0; padding-left: 18px; }
-      .grid-2 li { margin: 6px 0; }
-
-      /* 方案A：左栏自适应（根据内容自动变宽，上限 --left-max，下限 --left-min），右栏填充剩余 */
-      .grid-2--auto-left {
-        display: grid;
-        gap: 14px;
-        grid-template-columns:
-          minmax(var(--left-min, 180px), fit-content(var(--left-max, 420px)))
-          minmax(0, 1fr);
-      }
-
-      /* 方案B：右栏自适应（根据内容自动变宽，上限 --right-max，下限 --right-min），左栏填充剩余 */
-      .grid-2--auto-right {
-        display: grid;
-        gap: 14px;
-        grid-template-columns:
-          minmax(0, 1fr)
-          minmax(var(--right-min, 220px), fit-content(var(--right-max, 460px)));
-      }
-
-      /* 列表内边距与项间距（与原样保持一致） */
-      .grid-2--auto-left ul,
-      .grid-2--auto-right ul { margin: 0; padding-left: 18px; }
-      .grid-2--auto-left li,
-      .grid-2--auto-right li { margin: 6px 0; }
-
-      /* 小屏仍然单列显示 */
-      @media (max-width: 720px) {
-        .grid-2--auto-left,
-        .grid-2--auto-right { grid-template-columns: 1fr; }
-      }
-
-      /* ========= FOOTER ========= */
-      footer {
-        margin-top: 36px; padding-top: 14px;
-        border-top: 1px solid var(--border);
-        color: var(--muted); text-align: center; font-size: 14px;
-      }
-
-      /* ========= RESPONSIVE ========= */
-      /* ========= RESPONSIVE ========= */
-      @media (max-width: 880px) {
-        .hero { grid-template-columns: 1fr; }
-        .name { text-align: center; }
-        .roles, .aff { text-align: center; }
-        .links { justify-content: center; }
-        .portrait-wrap { max-width: 320px; margin: 0 auto; }
-        .portrait { max-width: 320px; margin: 0 auto; }
-
-        /* --- 移动端只显示真人照片（不切换吉卜力图） --- */
-
-        /* 1. 始终显示真实的默认照片 */
-        .portrait .default-image {
-          opacity: 1 !important;
-        }
-
-        /* 2. 隐藏吉卜力风格图 */
-        .portrait .hover-image {
-          opacity: 0 !important;
-        }
-
-        /* 3. 取消移动端的手型光标，暗示不可点击 */
-        .portrait {
-          cursor: default;
-        }
-
-        /* 4. 隐藏吉卜力图的说明文字（移动端显示真人照片） */
-        .portrait-caption {
-          opacity: 0 !important;
-        }
-      }
-      /* @media (max-width: 720px) {
-        .project { grid-template-columns: 1fr; }
-        .thumb { aspect-ratio: 16 / 9; }
-        .grid-2 { grid-template-columns: 1fr; }
-      }*/
-      @media (max-width: 720px) {
-        .project { grid-template-columns: 1fr; }
-        /* .thumb { aspect-ratio: 16 / 9; } <-- 删除或注释掉这行 */
-        .thumb img { height: auto; }          /* <-- 添加这行，让图片自动高度 */
-        .grid-2 { grid-template-columns: 1fr; }
-      }
-
-
-      .grid-2--auto-left{
-        display:grid; gap:14px;
-        grid-template-columns:
-          minmax(var(--left-min,200px), fit-content(var(--left-max,420px)))
-          minmax(0,1fr);
-      }
-      .grid-2--auto-left > * { min-width:0; } /* 防止内容把列撑爆 */
-
-      /* 调小断点：只有特别窄(<600px)才单栏 */
-      @media (max-width:600px){
-        .grid-2--auto-left{ grid-template-columns:1fr; }
-      }
-
-      /* ========= EXPERIENCE ========= */
-      .exp-list {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .exp-item {
-        display: grid;
-        grid-template-columns: 480px 1fr;
-        gap: 40px;
-        align-items: center;
-        padding: 16px 20px;
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        background: var(--card);
-        transition: transform .12s ease, box-shadow .12s ease;
-      }
-      .exp-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-
-      .exp-logo {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .exp-logo svg,
-      .exp-logo img {
-        width: 100%;
-        height: auto;
-        max-height: 100px;
-        object-fit: contain;
-        display: block;
-      }
-      .exp-logo img.exp-logo-air {
-        width: 40%;
-      }
-      .exp-logo img.basal-logo {
-        width: 62%;
-        max-height: 82px;
-      }
-
-      .exp-details {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        min-width: 0;
-      }
-
-      .exp-details h3 {
-        margin: 0;
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: var(--text);
-      }
-      .exp-details h3 a {
-        color: inherit;
-        font: inherit;
-        text-decoration: none;
-      }
-      .exp-details h3 a:hover {
-        color: var(--link);
-        text-decoration: underline;
-      }
-
-      .exp-time {
-        display: block;
-        color: var(--muted);
-        font-size: 0.9rem;
-        font-family: JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
-        line-height: 1.3;
-      }
-
-      .exp-desc {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.95rem;
-        line-height: 1.5;
-      }
-
-      @media (max-width: 720px) {
-        .exp-item {
-          grid-template-columns: 1fr;
-          gap: 14px;
-        }
-        .exp-logo {
-          justify-content: flex-start;
-        }
-        .exp-logo svg,
-        .exp-logo img {
-          max-width: 320px;
-          max-height: 80px;
-        }
-        .exp-logo img.exp-logo-air {
-          width: auto;
-          max-width: 140px;
-        }
-        .exp-logo img.basal-logo {
-          width: 58%;
-          max-width: 220px;
-          max-height: 68px;
-        }
-      }
-
-      /* 默认隐藏多余项目的类 */
-      .news-hidden {
-          display: none;
-      }
-
-      /* 按钮的简单的悬停效果 */
-      #load-more-container:hover {
-          text-decoration: underline;
-      }
-
-      .aff p {
-        display: flex;
-        align-items: flex-start; /* 让箭头始终对齐第一行 */
-        margin-bottom: 10px;
-        line-height: 1.5;
-      }
-      .arrow-icon {
-        color: var(--link);
-        margin-right: 8px; /* 箭头和文字之间的间距 */
-        flex-shrink: 0; /* 防止箭头被压缩 */
-        font-weight: bold;
-      }
-
-      /* WVM logo: 深色主题下反转颜色，使黑色文字变白可见 */
-      .wvm-logo {
-        width: 100% !important;
-        height: 100% !important;
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain !important;
-      }
-
-      /* 深色主题下对特定图片做颜色翻转 */
-      [data-theme="dark"] .wvm-logo,
-      [data-theme="dark"] .basal-logo,
-      [data-theme="dark"] .invert-on-dark {
-        filter: invert(1) hue-rotate(180deg);
-      }
-
-      /* 研究兴趣关键词的艺术字效果 */
-      .keyword {
-        font-weight: 800;
-        font-size: 1.05em;
-        letter-spacing: 0.3px;
-        background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
-        -webkit-text-fill-color: transparent;
-        background-size: 200% auto;
-        animation: keyword-shine 6s linear infinite;
-      }
-      .keyword.scalable {
-        background-image: linear-gradient(90deg, #059669 0%, #0891b2 40%, #2563eb 60%, #059669 100%);
-      }
-      .keyword.reliable {
-        background-image: linear-gradient(90deg, #7c3aed 0%, #ec4899 40%, #f59e0b 60%, #7c3aed 100%);
-      }
-      [data-theme="dark"] .keyword.scalable {
-        background-image: linear-gradient(90deg, #34d399 0%, #22d3ee 40%, #60a5fa 60%, #34d399 100%);
-      }
-      [data-theme="dark"] .keyword.reliable {
-        background-image: linear-gradient(90deg, #a78bfa 0%, #f472b6 40%, #fbbf24 60%, #a78bfa 100%);
-      }
-      @keyframes keyword-shine {
-        0%   { background-position: 0% center; }
-        100% { background-position: 200% center; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .keyword { animation: none; }
-      }
-
-      /* ============================================================
-         POLISH: 学术专业 × 科幻个性 增强样式
-         ============================================================ */
-
-      /* --- A. 键盘可达性：统一聚焦环 --- */
-      a:focus-visible,
-      button:focus-visible,
-      .chip:focus-visible,
-      #load-more-container:focus-visible {
-        outline: 2px solid var(--link);
-        outline-offset: 3px;
-        border-radius: 6px;
-      }
-
-      /* --- A. 统一卡片交互：News 也加微抬升 --- */
-      .news li {
-        transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
-      }
-      .news li:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow);
-      }
-
-      /* --- B. 强调色系统化：交互元素青色辉光（仅深色主题最明显） --- */
-      .chip {
-        transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease, color .14s ease;
-      }
-      .chip:hover {
-        transform: translateY(-2px);
-        text-decoration: none;
-      }
-      [data-theme="dark"] .chip:hover {
-        border-color: var(--glow);
-        color: var(--link-hover);
-        box-shadow: 0 0 0 1px color-mix(in oklab, var(--glow) 50%, transparent),
-                    0 6px 22px color-mix(in oklab, var(--glow) 22%, transparent);
-      }
-      [data-theme="dark"] .project:hover,
-      [data-theme="dark"] .exp-item:hover,
-      [data-theme="dark"] .news li:hover {
-        border-color: color-mix(in oklab, var(--glow) 55%, var(--border));
-        box-shadow: 0 0 0 1px color-mix(in oklab, var(--glow) 28%, transparent),
-                    0 10px 30px color-mix(in oklab, var(--glow) 16%, transparent);
-      }
-      [data-theme="dark"] a:hover { text-shadow: 0 0 12px color-mix(in oklab, var(--glow) 55%, transparent); }
-
-      /* --- C. Section 标题 HUD 化：等宽编号 + 青色标记 --- */
-      .container { counter-reset: section-counter; }
-      section h2 {
-        display: flex;
-        align-items: baseline;
-        gap: 12px;
-      }
-      section h2::before {
-        counter-increment: section-counter;
-        content: counter(section-counter, decimal-leading-zero);
-        font: 700 14px/1 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-        color: var(--link);
-        letter-spacing: 1px;
-        padding: 4px 8px;
-        border: 1px solid color-mix(in oklab, var(--link) 45%, var(--border));
-        border-radius: 8px;
-        background: color-mix(in oklab, var(--link) 10%, transparent);
-        flex-shrink: 0;
-        transform: translateY(-1px);
-      }
-      [data-theme="dark"] section h2::before {
-        box-shadow: 0 0 14px color-mix(in oklab, var(--glow) 30%, transparent);
-      }
-
-      /* --- D. 滚动入场动画 --- */
-      .reveal {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);
-        will-change: opacity, transform;
-      }
-      .reveal.is-visible {
-        opacity: 1;
-        transform: none;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .reveal { opacity: 1 !important; transform: none !important; transition: none; }
-      }
-
-      /* --- E. 英雄区点睛：大名字辉光 + 终端光标 --- */
-      [data-theme="dark"] .name {
-        text-shadow: 0 0 28px color-mix(in oklab, var(--glow) 28%, transparent);
-      }
-      .caret {
-        display: inline-block;
-        width: 9px;
-        height: 1.05em;
-        margin-left: 8px;
-        background: var(--link);
-        vertical-align: -0.16em;
-        animation: caret-blink 1.1s steps(1) infinite;
-      }
-      [data-theme="dark"] .caret { box-shadow: 0 0 10px color-mix(in oklab, var(--glow) 70%, transparent); }
-      @keyframes caret-blink {
-        0%, 50% { opacity: 1; }
-        50.01%, 100% { opacity: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .caret { animation: none; }
-      }
-
-      /* --- F. Misc 点击高亮：动态圆角矩形包围框 --- */
-      @property --misc-angle {
-        syntax: "<angle>";
-        initial-value: 0deg;
-        inherits: false;
-      }
-      #misc { position: relative; }
-      #misc.misc-spotlight {
-        border-radius: 16px;
-        animation: misc-pulse 1.6s ease-in-out 3;
-      }
-      /* 旋转流光描边 */
-      #misc.misc-spotlight::before {
-        content: "";
-        position: absolute;
-        inset: -16px;
-        border-radius: 20px;
-        padding: 2px;
-        background: conic-gradient(
-          from var(--misc-angle),
-          transparent 0deg,
-          color-mix(in oklab, var(--link) 90%, #22d3ee) 60deg,
-          #22d3ee 110deg,
-          transparent 180deg,
-          transparent 360deg
-        );
-        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        mask-composite: exclude;
-        animation: misc-rotate 1.4s linear infinite, misc-spotlight-fade 5s ease forwards;
-        pointer-events: none;
-        z-index: 2;
-      }
-      /* 柔和静态描边，衬托流光 */
-      #misc.misc-spotlight::after {
-        content: "";
-        position: absolute;
-        inset: -16px;
-        border-radius: 20px;
-        border: 1.5px solid color-mix(in oklab, var(--link) 45%, transparent);
-        box-shadow: 0 0 0 1px color-mix(in oklab, var(--link) 12%, transparent);
-        animation: misc-spotlight-fade 5s ease forwards;
-        pointer-events: none;
-        z-index: 1;
-      }
-      @keyframes misc-rotate {
-        to { --misc-angle: 360deg; }
-      }
-      @keyframes misc-pulse {
-        0%, 100% { box-shadow: 0 0 0 0 transparent; }
-        50% { box-shadow: 0 0 32px color-mix(in oklab, var(--link) 22%, transparent); }
-      }
-      @keyframes misc-spotlight-fade {
-        0% { opacity: 0; }
-        12% { opacity: 1; }
-        80% { opacity: 1; }
-        100% { opacity: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #misc.misc-spotlight::before { animation: misc-spotlight-fade 5s ease forwards; }
-        #misc.misc-spotlight { animation: none; }
-      }
-
-    </style>
-
-    <script>
-      (function () {
-        const root = document.documentElement;
-        root.setAttribute("data-theme", "dark");
-        root.dataset.themeMode = "dark";
-      })();
-    </script>
+    <link rel="stylesheet" href="/assets/academic.css" />
+    <script src="/assets/academic.js"></script>
   </head>
-
-  <body>
-    <div class="wvm-bg" aria-hidden="true">
-      <div class="neb"><i class="n1"></i><i class="n2"></i><i class="n3"></i></div>
-      <div class="wvm-stars" id="wvm-stars"></div>
-      <canvas id="wvm-bg-canvas"></canvas>
-    </div>
-
-    <!-- Top bar -->
-    <div class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">Zhihao Wang <span class="brand-cn">王志豪</span></div>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" type="button">
-          <span class="dot" aria-hidden="true"></span>
-          <span id="theme-label" style="font-weight:600">Light Mode</span>
+  <body class="home" id="top">
+    <header class="masthead">
+      <div class="nav-inner">
+        <a class="brand" href="/" aria-label="Zh1 — Zhihao Wang homepage">Zh<span>1</span></a>
+        <nav aria-label="On this page">
+          <a href="#about">About</a>
+          <a href="#news">News</a>
+          <a href="#research">Research</a>
+          <a href="#experience">Experience</a>
+          <a href="#misc">Misc</a>
+        </nav>
+        <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+          </svg>
         </button>
       </div>
-    </div>
+    </header>
 
     <main class="container">
       <!-- HERO -->
-      <section class="hero">
+      <section class="hero" id="about">
         <div>
-          <h1 class="name">Zh1hao Wang</h1>
-          <p class="roles">Reality · Robotics · Reinforcement · Rewards<span class="caret" aria-hidden="true"></span></p>
+          <h1 class="name">Zh1hao Wang <span lang="zh">王志豪</span></h1>
+          <p class="roles">Reality <i>·</i> Robotics <i>·</i> Reinforcement <i>·</i> Rewards</p>
 
           <div class="aff">
             <p>
-              <span class="arrow-icon">➤</span>
-              <span>Currently Co-Founder &amp; Partner at Basal Intelligence, following a research internship at <a href="https://seed.bytedance.com/en/?view_from=homepage_tab" target="_blank" rel="noopener noreferrer">ByteDance Seed Robotics</a>.</span>
+              <span>I’m a co-founder and partner at <strong>Basal Intelligence</strong>. My research focuses on reliable and scalable robot learning.</span>
             </p>
             <p>
-              <span class="arrow-icon">➤</span>
-              <span>A second-year master's student at School of Advanced Manufacturing and Robotics, Peking University, advised by Professor <a href="https://scholar.google.com/citations?user=Gudfky4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Junzhi Yu</a>.</span>
+              <span>I’m a final-year master’s student at Peking University’s School of Advanced Manufacturing and Robotics, advised by Prof. <a href="https://scholar.google.com/citations?user=Gudfky4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Junzhi Yu</a>.</span>
             </p>
             <p>
-              <span class="arrow-icon">➤</span>
-              <span>Also a research intern at the Institute for AI Research (<a href="https://air.tsinghua.edu.cn/en/index.htm" target="_blank" rel="noopener noreferrer">AIR</a>), Tsinghua University, advised by Professor <a href="https://zhanxianyuan.xyz/" target="_blank" rel="noopener noreferrer">Xianyuan Zhan</a>.</span>
-            </p>
-            <p>
-              <span>Prior to that, I earned my B.Eng. degree in Intelligent Automotive Engineering from the Harbin Institute of Technology (<a href="http://en.hit.edu.cn/" target="_blank" rel="noopener noreferrer">HIT</a>).</span>
-            </p>
-            <p>
-              <span>My research interests mainly focus on building <span class="keyword reliable">Reliable</span> and <span class="keyword scalable">Scalable</span> robot learning systems.</span>
+              <span>I previously interned at <a href="https://seed.bytedance.com/en/?view_from=homepage_tab" target="_blank" rel="noopener noreferrer">ByteDance Seed Robotics</a> and at Tsinghua University’s Institute for AI Research (<a href="https://air.tsinghua.edu.cn/en/index.htm" target="_blank" rel="noopener noreferrer">AIR</a>), where I was advised by Prof. <a href="https://zhanxianyuan.xyz/" target="_blank" rel="noopener noreferrer">Xianyuan Zhan</a>. I earned my B.Eng. in Intelligent Automotive Engineering at <a href="http://en.hit.edu.cn/" target="_blank" rel="noopener noreferrer" title="Harbin Institute of Technology">HIT</a>.</span>
             </p>
           </div>
 
           <div class="links" aria-label="Quick links">
-            <a class="chip" href="https://x.com/255isWhite" target="_blank" rel="noopener noreferrer">X</a>
-            <a class="chip" href="images/cv.html" target="_blank" rel="noopener noreferrer">CV</a>
-            <a class="chip" href="mailto:zh1haowang@stu.pku.edu.cn">Email</a>
-            <a class="chip" href="https://github.com/255isWhite" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="chip" href="https://www.xiaohongshu.com/user/profile/63f74fbf000000001001cc98" target="_blank" rel="noopener noreferrer">RedNote</a>
-            <a class="chip" href="https://www.linkedin.com/in/zhihao-wang-5b6322280/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="chip" href="https://www.instagram.com/zh1haowang/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a class="chip" href="https://huggingface.co/255isWhite" target="_blank" rel="noopener noreferrer">HuggingFace</a>
-            <a class="chip" href="https://scholar.google.com/citations?hl=zh-CN&user=R-DSH0kAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a class="chip" href="mailto:zh1haowang@stu.pku.edu.cn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+            <a class="chip" href="https://scholar.google.com/citations?hl=zh-CN&user=R-DSH0kAAAAJ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 9 11-6 11 6-11 6zM5 11v6q7 6 14 0v-6m3-1v7"/></svg>Google Scholar</a>
+            <a class="chip" href="https://github.com/255isWhite" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18.93-.26 1.93-.39 2.92-.4.99.01 1.99.14 2.92.4 2.22-1.49 3.2-1.18 3.2-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56C20.21 21.38 23.5 17.08 23.5 12 23.5 5.73 18.27.5 12 .5z"/></svg>GitHub</a>
+            <a class="chip" href="https://huggingface.co/255isWhite" target="_blank" rel="noopener noreferrer"><img class="ico" src="/images/wvm/huggingface_logo-noborder.svg" alt="" />Hugging Face</a>
+            <a class="chip" href="https://www.linkedin.com/in/zhihao-wang-5b6322280/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM5 9h3v10H5zM6.5 4a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10 9h3v1.4a3.6 3.6 0 0 1 3.2-1.7c3 0 3.8 1.9 3.8 4.8V19h-3.1v-5.1c0-1.2-.1-2.5-1.7-2.5s-2.1 1.2-2.1 2.5V19H10z"/></svg>LinkedIn</a>
+            <details class="social">
+              <summary>More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div>
+                <a class="chip" href="images/cv.html" target="_blank" rel="noopener noreferrer">CV</a>
+                <a class="chip" href="https://x.com/255isWhite" target="_blank" rel="noopener noreferrer">X</a>
+                <a class="chip" href="https://www.xiaohongshu.com/user/profile/63f74fbf000000001001cc98" target="_blank" rel="noopener noreferrer">RedNote</a>
+                <a class="chip" href="https://www.instagram.com/zh1haowang/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </div>
+            </details>
           </div>
         </div>
 
         <div class="portrait-wrap">
           <div class="portrait">
-              <img src="images/me_v6.jpg" alt="Portrait of Zhihao Wang" class="default-image" width="256" height="256" fetchpriority="high" decoding="async" />
-              <img src="images/ghibli_v5.jpg" alt="Hover Image" class="hover-image" width="880" height="872" loading="lazy" decoding="async" />
+            <img src="images/me_v6.jpg" alt="Portrait of Zhihao Wang" width="256" height="256" fetchpriority="high" decoding="async" />
           </div>
-          <p class="portrait-caption">Generated by Grok</p>
-          <p class="portrait-subcaption"><a href="#misc">Beyond academics and research...</a></p>
         </div>
       </section>
 
       <!-- NEWS -->
       <section id="news">
+        <button id="load-more-container" aria-controls="news-list" aria-expanded="false" type="button" hidden>Show more ↓</button>
         <h2>News</h2>
         <ul class="news" id="news-list">
-          <li>12/2026: The <strong>Suboptimal-Value-Bench dataset is now open source.</strong> <a href="https://huggingface.co/datasets/255isWhite/suboptimal-value-bench" target="_blank" rel="noopener noreferrer">Explore all 800 trajectories on Hugging Face</a>.</li>
-          <li>06/2026: Excited to release <strong>World Value Models</strong>!</li>
-          <li>04/2026: One paper has been accepted by <strong>ICML 2026</strong>!</li>
-          <li>01/2026: <strong>X-VLA</strong> and <strong>DIPOLE</strong> have been accepted by <strong>ICLR 2026</strong>!</li>
-          <li>10/2025: X-VLA won the <strong>🏆 Championship</strong> at <strong>AgiBot World Challenge @ IROS 2025</strong>!</li>
-          <li>05/2025: Our paper <strong>LBP (Latent space Backward Planning)</strong> has been accepted by <strong>ICML 2025</strong>!</li>
-          <li>04/2025: Our paper <strong>Novel ViDAR with RL-based Active SLAM</strong> has been accepted by <strong>TII 2025</strong>!</li>
-          <li>02/2025: Our paper <strong>UniAct</strong> has been accepted by <strong>CVPR 2025</strong>!</li>
-          <li>01/2025: Our paper <strong>Robo_MUTUAL</strong> has been accepted by <strong>ICRA 2025</strong>!</li>
+          <li><time datetime="2026-12">Dec 2026</time><span><strong>Suboptimal-Value-Bench</strong> is now open source. <a href="https://huggingface.co/datasets/255isWhite/suboptimal-value-bench" target="_blank" rel="noopener noreferrer">View dataset ↗</a></span></li>
+          <li><time datetime="2026-06">Jun 2026</time><span>We released <a href="/wvm/">World Value Models</a>.</span></li>
+          <li><time datetime="2026-04">Apr 2026</time><span>Our paper on <a href="#action-space">action space design</a> was accepted at <strong>ICML 2026</strong>.</span></li>
+          <li><time datetime="2026-01">Jan 2026</time><span><strong>X-VLA</strong> and <strong>DIPOLE</strong> have been accepted by <strong>ICLR 2026</strong>!</span></li>
+          <li><time datetime="2025-10">Oct 2025</time><span>X-VLA won the <strong>🏆 Championship</strong> at <strong>AgiBot World Challenge @ IROS 2025</strong>!</span></li>
+          <li><time datetime="2025-05">May 2025</time><span>Our paper <strong>LBP (Latent space Backward Planning)</strong> has been accepted by <strong>ICML 2025</strong>!</span></li>
+          <li><time datetime="2025-04">Apr 2025</time><span>Our paper <strong>Novel ViDAR with RL-based Active SLAM</strong> has been accepted by <strong>TII 2025</strong>!</span></li>
+          <li><time datetime="2025-02">Feb 2025</time><span>Our paper <strong>UniAct</strong> has been accepted by <strong>CVPR 2025</strong>!</span></li>
+          <li><time datetime="2025-01">Jan 2025</time><span>Our paper <strong>Robo_MUTUAL</strong> has been accepted by <strong>ICRA 2025</strong>!</span></li>
         </ul>
-        
-        <div id="load-more-container" style="margin-top: 10px; cursor: pointer; color: var(--link); font-weight: bold;">
-          Show more ↓
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="research">
+        <h2>Research</h2>
+        <div class="projects">
+
+          <!-- WVM -->
+          <article class="project">
+            <div class="thumb">
+              <img src="images/wvm/logo.svg" alt="WVM logo" class="wvm-logo" />
+            </div>
+            <div>
+              <h3 class="papertitle"><a href="/wvm/">World Value Models for Robotic Manipulation</a></h3>
+              <p class="authors">me, Jianxiong Li, Yu Cui, Yuan Gao, Xianyuan Zhan, Junzhi Yu, Xiao Ma</p>
+              <div class="meta">
+                <span class="tag">Preprint 2026</span>
+              </div>
+              <div class="links-row">
+                <a href="/wvm/" rel="noopener noreferrer">Project</a>
+                <a href="https://arxiv.org/abs/2606.24742" target="_blank" rel="noopener noreferrer">arXiv</a>
+                <a href="https://github.com/255isWhite/WVM" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://huggingface.co/datasets/255isWhite/suboptimal-value-bench" target="_blank" rel="noopener noreferrer">Dataset</a>
+              </div>
+              <p class="desc"><strong>Suboptimal-Value-Bench is now open source.</strong> All 800 trajectories have human-reviewed annotations. The release includes the 800 primary-view videos used to evaluate WVM and 1,300 additional wrist-camera videos for multi-view research.</p>
+            </div>
+          </article>
+
+          <!-- Empirical (Action Space Design) -->
+          <article class="project" id="action-space">
+            <div class="thumb">
+              <img src="images/empirical/logo.png" alt="Empirical project cover" />
+            </div>
+            <div>
+              <h3 class="papertitle">Demystifying Action Space Design for Robotic Manipulation Policies</h3>
+              <p class="authors">Yuchun Feng<sup>*</sup>, Jinliang Zheng<sup>*</sup>, me, Dongxiu Liu, Jianxiong Li, Jiangmiao Pang, Tai Wang, Xianyuan Zhan</p>
+              <div class="meta">
+                <span class="tag">🏆 Best Paper @ ES-Reasoning @ ICLR 2026 Workshop</span>
+                <span class="tag">ICML 2026</span>
+              </div>
+              <div class="links-row">
+                <a href="https://arxiv.org/abs/2602.23408" target="_blank" rel="noopener noreferrer">arXiv</a>
+              </div>
+              <p class="desc">A large-scale empirical study dissecting how <b>action space design</b> shapes policy learnability and control stability.</p>
+            </div>
+          </article>
+
+          <!-- DIPOLE -->
+          <article class="project">
+            <div class="thumb">
+              <img src="images/dipole/logo.png" alt="dipole logo" />
+            </div>
+            <div>
+              <h3 class="papertitle">Dichotomous Diffusion Policy Optimization</h3>
+              <p class="authors">Ruiming Liang<sup>*</sup>, Yinan Zheng<sup>*</sup>, Kexin Zheng<sup>*</sup>, Tianyi Tan<sup>*</sup>, Jianxiong Li, Liyuan Mao, me, Guang Chen, Hangjun Ye, Jingjing Liu, Jinqiao Wang, Xianyuan Zhan</p>
+              <div class="meta">
+                <span class="tag">ICLR 2026</span>
+              </div>
+              <div class="links-row">
+                <a href="https://lrmbbj.github.io/DIPOLE/" target="_blank" rel="noopener noreferrer">Project</a>
+                <a href="https://arxiv.org/abs/2601.00898" target="_blank" rel="noopener noreferrer">arXiv</a>
+              </div>
+              <p class="desc">Positive policy + Negative policy + CFG = Controllable inference policy</p>
+            </div>
+          </article>
+
+          <!-- X-VLA -->
+          <article class="project">
+            <div class="thumb">
+              <img src="images/xvla/logo.png" alt="xvla logo" />
+            </div>
+            <div>
+              <h3 class="papertitle">X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model</h3>
+              <p class="authors">Jinliang Zheng<sup>*</sup>, Jianxiong Li<sup>*</sup>, me, Dongxiu Liu, Xirui Kang, Yuchun Feng, Yinan Zheng, Jiayin Zou, Yilun Chen, Jia Zeng, Ya-Qin Zhang, Jiangmiao Pang, Jingjing Liu, Tai Wang, Xianyuan Zhan</p>
+              <div class="meta">
+                <span class="tag">🏆 Champion @ AgiBot World Challenge @ IROS 2025</span>
+                <span class="tag">ICLR 2026</span>
+              </div>
+              <div class="links-row">
+                <a href="https://thu-air-dream.github.io/X-VLA/" target="_blank" rel="noopener noreferrer">Project</a>
+                <a href="https://arxiv.org/abs/2510.10274" target="_blank" rel="noopener noreferrer">arXiv</a>
+              </div>
+              <p class="desc">A highly scalable <b>cross-embodiment</b> VLA model that achieves remarkable performance with a tiny model size.</p>
+            </div>
+          </article>
+
+          <!-- PhysiAgent -->
+          <article class="project">
+            <div class="thumb">
+              <img src="images/agent/logo.png" alt="PhysiAgent logo" class="invert-on-dark" />
+            </div>
+            <div>
+              <h3 class="papertitle">PhysiAgent: An Embodied Agent Framework in Physical World</h3>
+              <p class="authors">me<sup>*</sup>, Jianxiong Li<sup>*</sup>, Jinliang Zheng<sup>*</sup>, Wencong Zhang, Dongxiu Liu, Yinan Zheng, Haoyi Niu, Junzhi Yu, Xianyuan Zhan</p>
+              <div class="meta">
+                <span class="tag">New In ML @ ICML 2025 Workshop</span>
+              </div>
+              <div class="links-row">
+                <a href="https://arxiv.org/abs/2509.24524" target="_blank" rel="noopener noreferrer">arXiv</a>
+              </div>
+              <p class="desc">An autonomous scaffolding framework to seamlessly integrate VLA and VLM into <b>real-world embodied agents</b>.</p>
+            </div>
+          </article>
+
+          <!-- LBP -->
+          <article class="project">
+            <div class="thumb">
+              <img src="images/lbp/logo.jpg" alt="LBP project cover" />
+              <div class="overlay" aria-hidden="true">
+                <video class="lazy" muted autoplay loop playsinline>
+                  <source data-src="images/lbp/logo.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+            <div>
+              <h3 class="papertitle">Efficient Robotic Policy Learning via Latent Space Backward Planning</h3>
+              <p class="authors">
+                <a href="https://openreview.net/profile?id=~Dongxiu_Liu2" target="_blank" rel="noopener noreferrer">Dongxiu Liu</a><sup>*</sup>,
+                <a href="https://t6-thu.github.io/" target="_blank" rel="noopener noreferrer">Haoyi Niu</a><sup>*</sup>,
+                me,
+                <a href="https://scholar.google.com/citations?user=3j5AHFsAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jinliang Zheng</a>,
+                <a href="https://scholar.google.com/citations?user=mHXjEbQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Yinan Zheng</a>,
+                <a href="https://teacher.bupt.edu.cn/ouzhonghong/en/index.htm" target="_blank" rel="noopener noreferrer">Zhonghong Ou</a>,
+                <a href="https://scholar.google.com/citations?user=OD-QFQQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Jianming Hu</a>,
+                <a href="https://scholar.google.com/citations?user=TRLwpiUAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jianxiong Li</a>,
+                <a href="https://zhanxianyuan.xyz/" target="_blank" rel="noopener noreferrer">Xianyuan Zhan</a>
+              </p>
+              <div class="meta">
+                <span class="tag">ICML 2025</span>
+                <span class="tag">Robot Learning @ ICLR 2025 Workshop</span>
+              </div>
+              <div class="links-row">
+                <a href="https://lbp-authors.github.io/" target="_blank" rel="noopener noreferrer">Project</a>
+                <a href="https://arxiv.org/abs/2505.06861" target="_blank" rel="noopener noreferrer">arXiv</a>
+              </div>
+              <p class="desc">A lightweight visuomotor policy controls robots with <b>latent</b>, <b>backward</b>, <b>recursive</b> subgoals.</p>
+            </div>
+          </article>
+
+          <!-- ViDAR -->
+          <article class="project">
+            <div class="thumb">
+              <img src="images/vidar/logo.jpg" alt="ViDAR project cover" />
+              <div class="overlay" aria-hidden="true">
+                <video class="lazy" muted autoplay loop playsinline>
+                  <source data-src="images/vidar/logo.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+            <div>
+              <h3 class="papertitle">A Novel ViDAR Device With Visual Inertial Encoder Odometry and RL-Based Active SLAM Method</h3>
+              <p class="authors">
+                <a href="https://ieeexplore.ieee.org/author/37089550574" target="_blank" rel="noopener noreferrer">Zhanhua Xin</a>,
+                me,
+                <a href="https://ieeexplore.ieee.org/author/37088400646" target="_blank" rel="noopener noreferrer">Shenghao Zhang</a>,
+                <a href="https://ieeexplore.ieee.org/author/37088401669" target="_blank" rel="noopener noreferrer">Wanchao Chi</a>,
+                <a href="https://scholar.google.com/citations?user=dQc4qhsAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Yan Meng</a>,
+                <a href="https://scholar.google.com.hk/citations?user=Rucrm6EAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Shihan Kong</a>,
+                <a href="https://ieeexplore.ieee.org/author/395377228084533" target="_blank" rel="noopener noreferrer">Yan Xiong</a>,
+                <a href="https://ieeexplore.ieee.org/author/37088689969" target="_blank" rel="noopener noreferrer">Chong Zhang</a>,
+                <a href="https://ieeexplore.ieee.org/author/37086560116" target="_blank" rel="noopener noreferrer">Yuzhen Liu</a>,
+                <a href="https://scholar.google.com/citations?user=Gudfky4AAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Junzhi Yu</a>
+              </p>
+              <div class="meta">
+                <span class="tag">IEEE Transactions on Industrial Informatics 2025</span>
+              </div>
+              <div class="links-row">
+                <a href="https://arxiv.org/abs/2506.13100" target="_blank" rel="noopener noreferrer">arXiv</a>
+              </div>
+              <p class="desc">A novel <b>ViDAR</b> device with <b>reinforcement learning-based active SLAM</b> method.</p>
+            </div>
+          </article>
+
+          <!-- UniAct -->
+          <article class="project">
+            <div class="thumb">
+              <img src="images/uniact/logo.png" alt="UniAct project cover" />
+              <div class="overlay" aria-hidden="true">
+                <img src="images/uniact/logo.gif" alt="" />
+              </div>
+            </div>
+            <div>
+              <h3 class="papertitle">UniAct: Universal Actions for Enhanced Embodied Foundation Models</h3>
+              <p class="authors">
+                <a href="https://scholar.google.com/citations?user=3j5AHFsAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jinliang Zheng</a><sup>*</sup>,
+                <a href="https://scholar.google.com/citations?user=TRLwpiUAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jianxiong Li</a><sup>*</sup>,
+                <a href="https://openreview.net/profile?id=~Dongxiu_Liu2" target="_blank" rel="noopener noreferrer">Dongxiu Liu</a><sup>*</sup>,
+                <a href="https://scholar.google.com/citations?user=mHXjEbQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Yinan Zheng</a>,
+                me,
+                <a href="https://teacher.bupt.edu.cn/ouzhonghong/en/index.htm" target="_blank" rel="noopener noreferrer">Zhonghong Ou</a>,
+                <a href="https://liuyu.us/" target="_blank" rel="noopener noreferrer">Yu Liu</a>,
+                <a href="https://air.tsinghua.edu.cn/en/info/1046/1194.htm" target="_blank" rel="noopener noreferrer">Jingjing Liu</a>,
+                <a href="https://air.tsinghua.edu.cn/en/info/1046/1188.htm" target="_blank" rel="noopener noreferrer">Ya-Qin Zhang</a>,
+                <a href="https://zhanxianyuan.xyz/" target="_blank" rel="noopener noreferrer">Xianyuan Zhan</a>
+              </p>
+              <div class="meta">
+                <span class="tag">CVPR 2025</span>
+                <span class="tag">Robot Learning @ ICLR 2025 Workshop</span>
+              </div>
+              <div class="links-row">
+                <a href="https://2toinf.github.io/UniAct/" target="_blank" rel="noopener noreferrer">Project</a>
+                <a href="https://arxiv.org/abs/2501.10105" target="_blank" rel="noopener noreferrer">arXiv</a>
+              </div>
+              <p class="desc">A new embodied foundation modeling framework operating in the <b>Universal Action Space</b>.</p>
+            </div>
+          </article>
+
+          <!-- Robo-MUTUAL -->
+          <article class="project">
+            <div class="thumb">
+              <img src="images/robo_mutual/logo.png" alt="Robo-MUTUAL project cover" />
+              <div class="overlay" aria-hidden="true">
+                <video class="lazy" muted autoplay loop playsinline>
+                  <source data-src="images/robo_mutual/logo.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+            <div>
+              <h3 class="papertitle">Robo-MUTUAL: Robotic Multimodal Task Specification via Unimodal Learning</h3>
+              <p class="authors">
+                <a href="https://scholar.google.com/citations?user=TRLwpiUAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jianxiong Li</a><sup>*</sup>,
+                me<sup>*</sup>,
+                <a href="https://scholar.google.com/citations?user=3j5AHFsAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jinliang Zheng</a><sup>*</sup>,
+                <a href="https://openreview.net/profile?id=~Xiaoai_Zhou1" target="_blank" rel="noopener noreferrer">Xiaoai Zhou</a>,
+                <a href="https://openreview.net/profile?id=~Guanming_Wang1" target="_blank" rel="noopener noreferrer">Guanming Wang</a>,
+                <a href="https://songguanglu.github.io/" target="_blank" rel="noopener noreferrer">Guanglu Song</a>,
+                <a href="https://liuyu.us/" target="_blank" rel="noopener noreferrer">Yu Liu</a>,
+                <a href="https://air.tsinghua.edu.cn/en/info/1046/1194.htm" target="_blank" rel="noopener noreferrer">Jingjing Liu</a>,
+                <a href="https://air.tsinghua.edu.cn/en/info/1046/1188.htm" target="_blank" rel="noopener noreferrer">Ya-Qin Zhang</a>,
+                <a href="https://scholar.google.com/citations?user=Gudfky4AAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Junzhi Yu</a>,
+                <a href="https://zhanxianyuan.xyz/" target="_blank" rel="noopener noreferrer">Xianyuan Zhan</a>
+              </p>
+              <div class="meta">
+                <span class="tag">ICRA 2025</span>
+                <span class="tag">Open-World Agents @ NeurIPS 2024 Workshop</span>
+              </div>
+              <div class="links-row">
+                <a href="https://zh1hao.wang/Robo_MUTUAL/" target="_blank" rel="noopener noreferrer">Project</a>
+                <a href="https://arxiv.org/abs/2410.01529" target="_blank" rel="noopener noreferrer">arXiv</a>
+              </div>
+              <p class="desc">An approach for training a <b>multimodal</b> robotic policy via only <b>unimodal</b> datasets.</p>
+            </div>
+          </article>
         </div>
 
-        <p style="margin-top:10px;color:var(--muted);font-size:14px;">
-          Thanks to all collaborators and supporters, looking forward to more exciting research ahead!
+        <p class="note">
+          <sup>*</sup> Equal contribution.
         </p>
       </section>
 
@@ -972,287 +404,25 @@
             </div>
             <div class="exp-details">
               <h3><a href="https://air-dream.netlify.app/" target="_blank" rel="noopener noreferrer">AIR-DREAM Lab, Tsinghua University</a></h3>
-              <span class="exp-time">2024.06 - Present</span>
-              <p class="exp-desc">Research Intern - VLA, Reinforcement Learning</p>
+              <span class="exp-time">Started Jun 2024</span>
+              <p class="exp-desc">Former Research Intern - VLA, Reinforcement Learning</p>
             </div>
           </div>
         </div>
 
       </section>
 
-      
-      <!-- RESEARCH -->
-      <section id="research">
-        <h2>Research</h2>
-        <p>My long-term vision is to build the <b><i>BRIDGE</i></b> between artificial intelligence and the physical world — shaping truly embodied intelligence. 🤖🧠</p>
-
-        <div class="projects">
-
-          <!-- WVM -->
-          <article class="project">
-            <div class="thumb">
-              <img src="images/wvm/logo.svg" alt="WVM logo" class="wvm-logo" />
-              <div class="overlay" aria-hidden="true">
-              </div>
-            </div>
-            <div>
-              <h3 class="papertitle">World Value Models for Robotic Manipulation</h3>
-              <p class="authors"><strong>Zh1hao Wang</strong>, Jianxiong Li, Yu Cui, Yuan Gao, Xianyuan Zhan, Junzhi Yu, Xiao Ma</p>
-              <div class="meta">
-                <span class="tag">Preprint 2026</span>
-              </div>
-              <div class="links-row">
-                <a href="/wvm/" rel="noopener noreferrer">project page</a>
-                <a href="https://arxiv.org/abs/2606.24742" target="_blank" rel="noopener noreferrer">arXiv</a>
-                <a href="https://github.com/255isWhite/WVM" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://huggingface.co/datasets/255isWhite/suboptimal-value-bench" target="_blank" rel="noopener noreferrer">dataset</a>
-              </div>
-              <p class="desc"><strong>Suboptimal-Value-Bench is now open source.</strong> All 800 trajectories have human-reviewed annotations. The release includes the 800 primary-view videos used to evaluate WVM and 1,300 additional wrist-camera videos for multi-view research.</p>
-            </div>
-          </article>
-
-          <!-- Empirical (Action Space Design) -->
-          <article class="project">
-            <div class="thumb">
-              <img src="images/empirical/logo.png" alt="Empirical project cover" />
-              <div class="overlay" aria-hidden="true"></div>
-            </div>
-            <div>
-              <h3 class="papertitle">Demystifying Action Space Design for Robotic Manipulation Policies</h3>
-              <p class="authors">Yuchun Feng<sup>*</sup>, Jinliang Zheng<sup>*</sup>, <strong>Zh1hao Wang</strong>, Dongxiu Liu, Jianxiong Li, Jiangmiao Pang, Tai Wang, Xianyuan Zhan</p>
-              <div class="meta">
-                <span class="tag">🏆 Best Paper @ ES-Reasoning @ ICLR 2026 Workshop</span>
-                <span class="tag">ICML 2026</span>
-              </div>
-              <div class="links-row">
-                <a href="https://arxiv.org/abs/2602.23408" target="_blank" rel="noopener noreferrer">arXiv</a>
-              </div>
-              <p class="desc">A large-scale empirical study dissecting how <b>action space design</b> shapes policy learnability and control stability.</p>
-            </div>
-          </article>
-
-          <!-- DIPOLE -->
-          <article class="project">
-            <div class="thumb">
-              <img src="images/dipole/logo.png" alt="dipole logo" />
-              <div class="overlay" aria-hidden="true">
-              </div>
-            </div>
-            <div>
-              <h3 class="papertitle">Dichotomous Diffusion Policy Optimization</h3>
-              <p class="authors">Ruiming Liang<sup>*</sup>, Yinan Zheng<sup>*</sup>, Kexin Zheng<sup>*</sup>, Tianyi Tan<sup>*</sup>, Jianxiong Li, Liyuan Mao, me, Guang Chen, Hangjun Ye, Jingjing Liu, Jinqiao Wang, Xianyuan Zhan</p>
-              <div class="meta">
-                <span class="tag">ICLR 2026</span>
-              </div>
-              <div class="links-row">
-                <a href="https://lrmbbj.github.io/DIPOLE/" target="_blank" rel="noopener noreferrer">project page</a>
-                <a href="https://arxiv.org/abs/2601.00898" target="_blank" rel="noopener noreferrer">arXiv</a>
-              </div>
-              <p class="desc">Positive policy + Negative policy + CFG = Controllable inference policy</p>
-            </div>
-          </article>
-
-          <!-- X-VLA -->
-          <article class="project">
-            <div class="thumb">
-              <img src="images/xvla/logo.png" alt="xvla logo" />
-              <div class="overlay" aria-hidden="true">
-              </div>
-            </div>
-            <div>
-              <h3 class="papertitle">X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model</h3>
-              <p class="authors">Jinliang Zheng<sup>*</sup>, Jianxiong Li<sup>*</sup>, me, Dongxiu Liu, Xirui Kang, Yuchun Feng, Yinan Zheng, Jiayin Zou, Yilun Chen, Jia Zeng, Ya-Qin Zhang, Jiangmiao Pang, Jingjing Liu, Tai Wang, Xianyuan Zhan</p>
-              <div class="meta">
-                <span class="tag">🏆 Champion @ AgiBot World Challenge @ IROS 2025</span>
-                <span class="tag">ICLR 2026</span>
-              </div>
-              <div class="links-row">
-                <a href="https://thu-air-dream.github.io/X-VLA/" target="_blank" rel="noopener noreferrer">project page</a>
-                <a href="https://arxiv.org/abs/2510.10274" target="_blank" rel="noopener noreferrer">arXiv</a>
-              </div>
-              <p class="desc">A highly scalable <b>cross-embodiment</b> VLA model that achieves remarkable performance with a tiny model size.</p>
-            </div>
-          </article>
-
-          <!-- PhysiAgent -->
-          <article class="project">
-            <div class="thumb">
-              <img src="images/agent/logo.png" alt="PhysiAgent logo" class="invert-on-dark" />
-              <div class="overlay" aria-hidden="true">
-                <video class="lazy invert-on-dark" muted autoplay loop playsinline>
-                  <source data-src="images/agent/logo.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-            <div>
-              <h3 class="papertitle">PhysiAgent: An Embodied Agent Framework in Physical World</h3>
-              <p class="authors">me<sup>*</sup>, Jianxiong Li<sup>*</sup>, Jinliang Zheng<sup>*</sup>, Wencong Zhang, Dongxiu Liu, Yinan Zheng, Haoyi Niu, Junzhi Yu, Xianyuan Zhan</p>
-              <div class="meta">
-                <span class="tag">New In ML @ ICML 2025 Workshop</span>
-              </div>
-              <div class="links-row">
-                <a href="https://arxiv.org/abs/2509.24524" target="_blank" rel="noopener noreferrer">arXiv</a>
-              </div>
-              <p class="desc">An autonomous scaffolding framework to seamlessly integrate VLA and VLM into <b>real-world embodied agents</b>.</p>
-            </div>
-          </article>
-
-          <!-- LBP -->
-          <article class="project">
-            <div class="thumb">
-              <img src="images/lbp/logo.jpg" alt="LBP project cover" />
-              <div class="overlay" aria-hidden="true">
-                <video class="lazy" muted autoplay loop playsinline>
-                  <source data-src="images/lbp/logo.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-            <div>
-              <h3 class="papertitle">Efficient Robotic Policy Learning via Latent Space Backward Planning</h3>
-              <p class="authors">
-                <a href="https://openreview.net/profile?id=~Dongxiu_Liu2" target="_blank" rel="noopener noreferrer">Dongxiu Liu</a><sup>*</sup>,
-                <a href="https://t6-thu.github.io/" target="_blank" rel="noopener noreferrer">Haoyi Niu</a><sup>*</sup>,
-                <strong>Zh1hao Wang</strong>,
-                <a href="https://scholar.google.com/citations?user=3j5AHFsAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jinliang Zheng</a>,
-                <a href="https://scholar.google.com/citations?user=mHXjEbQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Yinan Zheng</a>,
-                <a href="https://teacher.bupt.edu.cn/ouzhonghong/en/index.htm" target="_blank" rel="noopener noreferrer">Zhonghong Ou</a>,
-                <a href="https://scholar.google.com/citations?user=OD-QFQQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Jianming Hu</a>,
-                <a href="https://scholar.google.com/citations?user=TRLwpiUAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jianxiong Li</a>,
-                <a href="https://zhanxianyuan.xyz/" target="_blank" rel="noopener noreferrer">Xianyuan Zhan</a>
-              </p>
-              <div class="meta">
-                <span class="tag">ICML 2025</span>
-                <span class="tag">Robot Learning @ ICLR 2025 Workshop</span>
-              </div>
-              <div class="links-row">
-                <a href="https://lbp-authors.github.io/" target="_blank" rel="noopener noreferrer">project page</a>
-                <a href="https://arxiv.org/abs/2505.06861" target="_blank" rel="noopener noreferrer">arXiv</a>
-              </div>
-              <p class="desc">A lightweight visuomotor policy controls robots with <b>latent</b>, <b>backward</b>, <b>recursive</b> subgoals.</p>
-            </div>
-          </article>
-
-          <!-- ViDAR -->
-          <article class="project">
-            <div class="thumb">
-              <img src="images/vidar/logo.jpg" alt="ViDAR project cover" />
-              <div class="overlay" aria-hidden="true">
-                <video class="lazy" muted autoplay loop playsinline>
-                  <source data-src="images/vidar/logo.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-            <div>
-              <h3 class="papertitle">A Novel ViDAR Device With Visual Inertial Encoder Odometry and RL-Based Active SLAM Method</h3>
-              <p class="authors">
-                <a href="https://ieeexplore.ieee.org/author/37089550574" target="_blank" rel="noopener noreferrer">Zhanhua Xin</a>,
-                <strong>Zh1hao Wang</strong>,
-                <a href="https://ieeexplore.ieee.org/author/37088400646" target="_blank" rel="noopener noreferrer">Shenghao Zhang</a>,
-                <a href="https://ieeexplore.ieee.org/author/37088401669" target="_blank" rel="noopener noreferrer">Wanchao Chi</a>,
-                <a href="https://scholar.google.com/citations?user=dQc4qhsAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Yan Meng</a>,
-                <a href="https://scholar.google.com.hk/citations?user=Rucrm6EAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Shihan Kong</a>,
-                <a href="https://ieeexplore.ieee.org/author/395377228084533" target="_blank" rel="noopener noreferrer">Yan Xiong</a>,
-                <a href="https://ieeexplore.ieee.org/author/37088689969" target="_blank" rel="noopener noreferrer">Chong Zhang</a>,
-                <a href="https://ieeexplore.ieee.org/author/37086560116" target="_blank" rel="noopener noreferrer">Yuzhen Liu</a>,
-                <a href="https://scholar.google.com/citations?user=Gudfky4AAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Junzhi Yu</a>
-              </p>
-              <div class="meta">
-                <span class="tag">IEEE Transactions on Industrial Informatics 2025</span>
-              </div>
-              <div class="links-row">
-                <a href="https://arxiv.org/abs/2506.13100" target="_blank" rel="noopener noreferrer">arXiv</a>
-              </div>
-              <p class="desc">A novel <b>ViDAR</b> device with <b>reinforcement learning-based active SLAM</b> method.</p>
-            </div>
-          </article>
-
-          <!-- UniAct -->
-          <article class="project">
-            <div class="thumb">
-              <img src="images/uniact/logo.png" alt="UniAct project cover" />
-              <div class="overlay" aria-hidden="true">
-                <img src="images/uniact/logo.gif" alt="" />
-              </div>
-            </div>
-            <div>
-              <h3 class="papertitle">UniAct: Universal Actions for Enhanced Embodied Foundation Models</h3>
-              <p class="authors">
-                <a href="https://scholar.google.com/citations?user=3j5AHFsAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jinliang Zheng</a><sup>*</sup>,
-                <a href="https://scholar.google.com/citations?user=TRLwpiUAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jianxiong Li</a><sup>*</sup>,
-                <a href="https://openreview.net/profile?id=~Dongxiu_Liu2" target="_blank" rel="noopener noreferrer">Dongxiu Liu</a><sup>*</sup>,
-                <a href="https://scholar.google.com/citations?user=mHXjEbQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Yinan Zheng</a>,
-                <strong>Zh1hao Wang</strong>,
-                <a href="https://teacher.bupt.edu.cn/ouzhonghong/en/index.htm" target="_blank" rel="noopener noreferrer">Zhonghong Ou</a>,
-                <a href="https://liuyu.us/" target="_blank" rel="noopener noreferrer">Yu Liu</a>,
-                <a href="https://air.tsinghua.edu.cn/en/info/1046/1194.htm" target="_blank" rel="noopener noreferrer">Jingjing Liu</a>,
-                <a href="https://air.tsinghua.edu.cn/en/info/1046/1188.htm" target="_blank" rel="noopener noreferrer">Ya-Qin Zhang</a>,
-                <a href="https://zhanxianyuan.xyz/" target="_blank" rel="noopener noreferrer">Xianyuan Zhan</a>
-              </p>
-              <div class="meta">
-                <span class="tag">CVPR 2025</span>
-                <span class="tag">Robot Learning @ ICLR 2025 Workshop</span>
-              </div>
-              <div class="links-row">
-                <a href="https://2toinf.github.io/UniAct/" target="_blank" rel="noopener noreferrer">project page</a>
-                <a href="https://arxiv.org/abs/2501.10105" target="_blank" rel="noopener noreferrer">arXiv</a>
-              </div>
-              <p class="desc">A new embodied foundation modeling framework operating in the <b>Universal Action Space</b>.</p>
-            </div>
-          </article>
-
-          <!-- Robo-MUTUAL -->
-          <article class="project">
-            <div class="thumb">
-              <img src="images/robo_mutual/logo.png" alt="Robo-MUTUAL project cover" />
-              <div class="overlay" aria-hidden="true">
-                <video class="lazy" muted autoplay loop playsinline>
-                  <source data-src="images/robo_mutual/logo.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-            <div>
-              <h3 class="papertitle">Robo-MUTUAL: Robotic Multimodal Task Specification via Unimodal Learning</h3>
-              <p class="authors">
-                <a href="https://scholar.google.com/citations?user=TRLwpiUAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jianxiong Li</a><sup>*</sup>,
-                <strong>Zh1hao Wang</strong><sup>*</sup>,
-                <a href="https://scholar.google.com/citations?user=3j5AHFsAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Jinliang Zheng</a><sup>*</sup>,
-                <a href="https://openreview.net/profile?id=~Xiaoai_Zhou1" target="_blank" rel="noopener noreferrer">Xiaoai Zhou</a>,
-                <a href="https://openreview.net/profile?id=~Guanming_Wang1" target="_blank" rel="noopener noreferrer">Guanming Wang</a>,
-                <a href="https://songguanglu.github.io/" target="_blank" rel="noopener noreferrer">Guanglu Song</a>,
-                <a href="https://liuyu.us/" target="_blank" rel="noopener noreferrer">Yu Liu</a>,
-                <a href="https://air.tsinghua.edu.cn/en/info/1046/1194.htm" target="_blank" rel="noopener noreferrer">Jingjing Liu</a>,
-                <a href="https://air.tsinghua.edu.cn/en/info/1046/1188.htm" target="_blank" rel="noopener noreferrer">Ya-Qin Zhang</a>,
-                <a href="https://scholar.google.com/citations?user=Gudfky4AAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Junzhi Yu</a>,
-                <a href="https://zhanxianyuan.xyz/" target="_blank" rel="noopener noreferrer">Xianyuan Zhan</a>
-              </p>
-              <div class="meta">
-                <span class="tag">ICRA 2025</span>
-                <span class="tag">Open-World Agents @ NeurIPS 2024 Workshop</span>
-              </div>
-              <div class="links-row">
-                <a href="https://zh1hao.wang/Robo_MUTUAL/" target="_blank" rel="noopener noreferrer">project page</a>
-                <a href="https://arxiv.org/abs/2410.01529" target="_blank" rel="noopener noreferrer">arXiv</a>
-              </div>
-              <p class="desc">An approach for training a <b>multimodal</b> robotic policy via only <b>unimodal</b> datasets.</p>
-            </div>
-          </article>
-        </div>
-
-        <p style="margin-top:10px;color:var(--muted);font-size:14px;">
-          <sup>*</sup> Equal contribution.
-        </p>
-      </section>
 
       <!-- AWARDS -->
       <section id="honors">
         <h2>Awards & Achievements</h2>
         <ul class="flush-list">
-          <li>[2025] Peking University Graduate Student Special Academic Scholarship</li>
-          <li>[2024] 1st at AIR Summer 2024 Projects Competition</li>
-          <li>[2024] Shandong Outstanding Graduates</li>
-          <li>[2023] Undergraduate National Scholarship</li>
-          <li>[2023] Huawei Intelligent Foundation Scholarship</li>
-          <li>[2022] 1st at Formula Student Autonomous China Competition</li>
+          <li><time>2025</time> Peking University Graduate Student Special Academic Scholarship</li>
+          <li><time>2024</time> 1st at AIR Summer 2024 Projects Competition</li>
+          <li><time>2024</time> Shandong Outstanding Graduates</li>
+          <li><time>2023</time> Undergraduate National Scholarship</li>
+          <li><time>2023</time> Huawei Intelligent Foundation Scholarship</li>
+          <li><time>2022</time> 1st at Formula Student Autonomous China Competition</li>
         </ul>
       </section>
 
@@ -1267,7 +437,7 @@
 
       <!-- MISC -->
       <section id="misc">
-        <h2>Misc</h2>
+        <h2>Beyond research</h2>
         <p>Outside of research, I also enjoy:</p>
         <ul class="misc-list">
           <li>🎬 Movies: My favorite genres are <strong>sci-fi</strong>, <strong>horror</strong>, and <strong>thriller</strong>. My go-to theater is <strong>Beijing Zhongguancun Perfect World &amp; IMAX</strong>.</li>
@@ -1278,332 +448,9 @@
       </section>
 
       <footer>
+        <a class="back" href="#top">Back to top ↑</a>
         Source code credit to <a href="https://jonbarron.info/" target="_blank" rel="noopener noreferrer">Dr. Jon Barron</a>.
       </footer>
     </main>
-
-    <!-- <script>
-      // ===== Robust theme toggle with auto resolve =====
-      const THEME_KEY = "theme-pref"; // 'auto' | 'light' | 'dark'
-      const root = document.documentElement;
-      const btn = document.getElementById("theme-toggle");
-
-      const prefersDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const resolve = (mode) => (mode === "auto" ? (prefersDark() ? "dark" : "light") : mode);
-
-      function apply(mode) {
-        const resolved = resolve(mode);            // 'light' | 'dark'
-        root.setAttribute("data-theme", resolved); // 实际生效主题
-        root.dataset.themeMode = mode;             // 记录当前模式（含 auto）
-        try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
-      }
-
-      function currentMode() {
-        return root.dataset.themeMode || localStorage.getItem(THEME_KEY) || "auto";
-      }
-
-      // ✅ 改这里：根据“当前实际效果”二态切换，避免出现要点两次的体验
-      function cycleTheme() {
-        const effective = resolve(currentMode());      // 'light' | 'dark'
-        const next = effective === "dark" ? "light" : "dark";
-        apply(next);
-      }
-
-      // 初始应用（避免 FOUC）
-      apply(localStorage.getItem(THEME_KEY) || "light");
-
-      // 系统偏好变化时，仅在 auto 下跟随
-      const mql = window.matchMedia("(prefers-color-scheme: dark)");
-      mql.addEventListener?.("change", () => {
-        if (currentMode() === "auto") apply("auto");
-      });
-
-      btn.addEventListener("click", cycleTheme);
-    </script> -->
-
-    <script>
-      // ===== 精简版主题切换（无缓存，默认白色） =====
-      const root = document.documentElement;
-      const btn = document.getElementById("theme-toggle");
-      const themeLabel = document.getElementById("theme-label");
-      const themeDot = btn ? btn.querySelector(".dot") : null;
-      const THEME_GAP = 8; // 与 .theme-toggle 的 gap 保持一致
-
-      function updateDotPosition(mode) {
-        if (!themeDot || !themeLabel) return;
-        if (mode === "dark") {
-          const labelW = themeLabel.offsetWidth;
-          const dotW = themeDot.offsetWidth;
-          themeDot.style.transform = `translateX(${labelW + THEME_GAP}px)`;
-          themeLabel.style.transform = `translateX(${-(dotW + THEME_GAP)}px)`;
-        } else {
-          themeDot.style.transform = "translateX(0)";
-          themeLabel.style.transform = "translateX(0)";
-        }
-      }
-
-      // 这里的 mode 仅为 'light' 或 'dark'，不再需要 auto 逻辑
-      function apply(mode) {
-        root.setAttribute("data-theme", mode);
-        root.dataset.themeMode = mode;
-        if (themeLabel) {
-          themeLabel.textContent = mode === "dark" ? "Dark" : "Light";
-        }
-        // 下一帧测量并设置位移，避免文字宽度刚更新时尺寸未生效
-        requestAnimationFrame(() => updateDotPosition(mode));
-      }
-
-      function cycleTheme() {
-        // 获取当前实际生效的主题，如果是 dark 就变 light，反之亦然
-        const current = root.getAttribute("data-theme") || "light";
-        const next = current === "dark" ? "light" : "dark";
-        apply(next);
-      }
-
-      // 1. 初始应用：直接设为深色，不读取缓存
-      apply("dark");
-
-      // 2. 绑定点击事件
-      btn.addEventListener("click", cycleTheme);
-
-      // 注意：已移除系统偏好监听 (mql) 和 localStorage 存储逻辑
-    </script>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", function() {
-        var lazyVideos = [].slice.call(document.querySelectorAll("video.lazy"));
-
-        if ("IntersectionObserver" in window) {
-          var lazyVideoObserver = new IntersectionObserver(function(entries, observer) {
-            entries.forEach(function(video) {
-              if (video.isIntersecting) {
-                for (var source in video.target.children) {
-                  var videoSource = video.target.children[source];
-                  if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
-                    videoSource.src = videoSource.dataset.src;
-                  }
-                }
-                video.target.load();
-                video.target.play(); // 开始播放
-                video.target.classList.remove("lazy");
-                lazyVideoObserver.unobserve(video.target);
-              }
-            });
-          });
-
-          lazyVideos.forEach(function(lazyVideo) {
-            lazyVideoObserver.observe(lazyVideo);
-          });
-        }
-      });
-    </script>
-
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const list = document.getElementById('news-list');
-        const items = list.getElementsByTagName('li');
-        const loadMoreBtn = document.getElementById('load-more-container');
-        const itemsToShow = 3; 
-        let isExpanded = false; // 记录当前状态
-
-        if (items.length <= itemsToShow) {
-          loadMoreBtn.style.display = 'none';
-          return;
-        }
-
-        // 初始化隐藏
-        function hideItems() {
-          for (let i = itemsToShow; i < items.length; i++) {
-            items[i].style.display = 'none';
-          }
-        }
-        
-        // 初始化执行隐藏
-        hideItems();
-
-        loadMoreBtn.addEventListener('click', function() {
-          if (!isExpanded) {
-            // 展开操作
-            for (let i = itemsToShow; i < items.length; i++) {
-              items[i].style.display = 'list-item'; // 恢复显示
-            }
-            loadMoreBtn.innerHTML = 'Show less ↑'; // 改变文字
-            isExpanded = true;
-          } else {
-            // 收起操作
-            hideItems();
-            loadMoreBtn.innerHTML = 'Show more ↓'; // 恢复文字
-            isExpanded = false;
-          }
-        });
-      });
-    </script>
-
-    <script>
-      // ===== 滚动入场动画：进入视口时淡入上移 =====
-      document.addEventListener("DOMContentLoaded", function () {
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduce || !("IntersectionObserver" in window)) return;
-
-        const sections = document.querySelectorAll("main.container > section:not(.hero)");
-        const targets = [];
-
-        sections.forEach(function (section) {
-          // Research 章节：每个工作作为最小入场单元，标题/简介/脚注各自单独入场
-          if (section.id === "research") {
-            section.querySelectorAll(":scope > h2, :scope > p, :scope > .projects > .project").forEach(function (el) {
-              targets.push(el);
-            });
-          } else {
-            targets.push(section);
-          }
-        });
-
-        targets.forEach(function (el) { el.classList.add("reveal"); });
-
-        const io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-
-        targets.forEach(function (el) { io.observe(el); });
-      });
-    </script>
-
-    <script>
-      // ===== 点击 "Beyond academics and research..." 跳转 Misc 并触发高亮包围框 =====
-      document.addEventListener("DOMContentLoaded", function () {
-        const miscLink = document.querySelector('.portrait-subcaption a[href="#misc"]');
-        const misc = document.getElementById("misc");
-        if (!miscLink || !misc) return;
-
-        let hideTimer = null;
-
-        miscLink.addEventListener("click", function (e) {
-          e.preventDefault();
-
-          // 平滑滚动到 Misc 章节
-          misc.scrollIntoView({ behavior: "smooth", block: "center" });
-
-          // 重置动画以便重复点击时能再次触发
-          misc.classList.remove("misc-spotlight");
-          void misc.offsetWidth; // 强制回流，重启 CSS 动画
-          misc.classList.add("misc-spotlight");
-
-          // 动画结束后移除高亮，保证正常滚动不会出现特效
-          if (hideTimer) clearTimeout(hideTimer);
-          hideTimer = window.setTimeout(function () {
-            misc.classList.remove("misc-spotlight");
-          }, 5000);
-        });
-      });
-    </script>
-
-    <!-- 深空背景：星点 + 神经星座网络 -->
-    <script>
-      (function () {
-        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const root = document.documentElement;
-
-        const starHost = document.getElementById("wvm-stars");
-        if (starHost && !starHost.childElementCount) {
-          const frag = document.createDocumentFragment();
-          const n = Math.min(Math.round((innerWidth * innerHeight) / 16000), 110);
-          for (let i = 0; i < n; i++) {
-            const s = (Math.random() * 1.8 + 0.8).toFixed(2);
-            const el = document.createElement("i");
-            el.style.cssText =
-              "left:" + (Math.random() * 100).toFixed(2) + "%;" +
-              "top:" + (Math.random() * 100).toFixed(2) + "%;" +
-              "width:" + s + "px;height:" + s + "px;" +
-              "--tw:" + (Math.random() * 4 + 2.5).toFixed(1) + "s;" +
-              "--td:" + (Math.random() * 5).toFixed(1) + "s;";
-            frag.appendChild(el);
-          }
-          starHost.appendChild(frag);
-        }
-
-        const canvas = document.getElementById("wvm-bg-canvas");
-        if (!canvas || reduce) return;
-        const ctx = canvas.getContext("2d");
-
-        let W, H, DPR, parts = [], raf = null, running = false;
-        const mouse = { x: -9999, y: -9999 };
-
-        function resize() {
-          DPR = Math.min(window.devicePixelRatio || 1, 2);
-          W = canvas.width = Math.floor(innerWidth * DPR);
-          H = canvas.height = Math.floor(innerHeight * DPR);
-        }
-        function initParticles() {
-          const count = Math.min(Math.round((innerWidth * innerHeight) / 15000), 130);
-          parts = Array.from({ length: count }, () => ({
-            x: Math.random() * W, y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.22 * DPR,
-            vy: (Math.random() - 0.5) * 0.22 * DPR,
-            r: (Math.random() * 1.5 + 0.6) * DPR
-          }));
-        }
-        function frame() {
-          ctx.clearRect(0, 0, W, H);
-          const link = 130 * DPR, pull = 150 * DPR;
-          for (const p of parts) {
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0 || p.x > W) p.vx *= -1;
-            if (p.y < 0 || p.y > H) p.vy *= -1;
-            const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-            if (d < pull && d > 0.01) { p.x += (dx / d) * 0.5 * DPR; p.y += (dy / d) * 0.5 * DPR; }
-          }
-          for (let i = 0; i < parts.length; i++) {
-            for (let j = i + 1; j < parts.length; j++) {
-              const a = parts[i], b = parts[j];
-              const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
-              if (d < link) {
-                const t = 1 - d / link;
-                ctx.strokeStyle = "rgba(27,211,255," + (t * 0.32).toFixed(3) + ")";
-                ctx.lineWidth = DPR * 0.6;
-                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-              }
-            }
-          }
-          ctx.shadowColor = "rgba(27,211,255,.9)";
-          ctx.shadowBlur = 7 * DPR;
-          ctx.fillStyle = "rgba(125,240,255,.85)";
-          for (const p of parts) {
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
-          }
-          ctx.shadowBlur = 0;
-          raf = requestAnimationFrame(frame);
-        }
-        function start() {
-          if (running) return;
-          running = true; resize(); initParticles(); frame();
-        }
-        function stop() {
-          running = false;
-          if (raf) { cancelAnimationFrame(raf); raf = null; }
-          if (ctx && W) ctx.clearRect(0, 0, W, H);
-        }
-        function isDark() { return (root.getAttribute("data-theme") || "dark") !== "light"; }
-        function sync() { (isDark() && !document.hidden) ? start() : stop(); }
-
-        let rt;
-        window.addEventListener("resize", () => {
-          clearTimeout(rt);
-          rt = setTimeout(() => { if (running) { resize(); initParticles(); } }, 200);
-        });
-        window.addEventListener("mousemove", (e) => { mouse.x = e.clientX * DPR; mouse.y = e.clientY * DPR; }, { passive: true });
-        window.addEventListener("mouseout", () => { mouse.x = mouse.y = -9999; });
-        document.addEventListener("visibilitychange", sync);
-        new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-
-        sync();
-      })();
-    </script>
-
   </body>
 </html>
